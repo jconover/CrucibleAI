@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = []
+
+# Workspace-wide lints. Crates inside `members` inherit these via
+# `[lints] workspace = true`. Kept strict on purpose — the gateway
+# is perf-critical and we do not ship with warnings.
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+rust_2018_idioms = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = "deny"
+pedantic = "warn"
+nursery = "warn"
+cargo = "warn"
+module_name_repetitions = "allow"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.bench]
+opt-level = 3
+lto = "thin"

@@ -1,0 +1,27 @@
+version: "3"
+
+tasks:
+  lint:
+    desc: ESLint + tsc --noEmit
+    cmds:
+      - pnpm lint
+
+  test:
+    desc: Vitest unit tests
+    cmds:
+      - pnpm test
+
+  test:e2e:
+    desc: Playwright end-to-end tests
+    cmds:
+      - pnpm test:e2e
+
+  build:
+    desc: Production build
+    cmds:
+      - pnpm build
+
+  dev:
+    desc: Vite dev server
+    cmds:
+      - pnpm dev
