@@ -1,0 +1,28 @@
+version: "3"
+
+# Component-local tasks for the FastAPI control plane.
+# Real implementations land in Phase 1; these targets are scaffolding
+# so the top-level Taskfile can delegate consistently.
+
+tasks:
+  lint:
+    desc: Ruff lint + format check + mypy
+    cmds:
+      - uv run ruff check .
+      - uv run ruff format --check .
+      - uv run mypy src
+
+  test:
+    desc: pytest with coverage gate
+    cmds:
+      - uv run pytest --cov=src --cov-report=term-missing --cov-fail-under=80
+
+  build:
+    desc: Build the container image
+    cmds:
+      - docker build -t crucibleai/control-plane:dev .
+
+  run:
+    desc: Run the API locally with auto-reload
+    cmds:
+      - uv run uvicorn crucible_control_plane.main:app --reload --host 0.0.0.0 --port 8080

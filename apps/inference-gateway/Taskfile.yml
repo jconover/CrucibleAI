@@ -1,0 +1,29 @@
+version: "3"
+
+tasks:
+  lint:
+    desc: rustfmt check + clippy (warnings deny)
+    cmds:
+      - cargo fmt --all -- --check
+      - cargo clippy --all-targets --all-features -- -D warnings
+
+  test:
+    desc: Unit + integration tests
+    cmds:
+      - cargo test --all-features
+
+  bench:
+    desc: Criterion benchmarks
+    cmds:
+      - cargo bench
+
+  build:
+    desc: Release build + container image
+    cmds:
+      - cargo build --release
+      - docker build -t crucibleai/inference-gateway:dev .
+
+  run:
+    desc: Run against a local upstream
+    cmds:
+      - cargo run --release -- --upstream http://localhost:8080 --listen 0.0.0.0:4000
