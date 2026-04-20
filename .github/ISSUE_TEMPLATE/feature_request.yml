@@ -1,0 +1,57 @@
+---
+name: Feature request
+description: Propose a new capability, integration, or improvement.
+title: "feat: <short description>"
+labels: ["type:feature", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What is the underlying user or operator need? Avoid solutions.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: High-level shape of the solution. One option is enough; alternatives go in the ADR.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & non-goals
+      description: What is in scope? What is explicitly out of scope?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Target phase
+      options:
+        - "Phase 1 — Control plane MVP"
+        - "Phase 2 — Inference gateway"
+        - "Phase 3 — Frontend"
+        - "Phase 4 — Terraform"
+        - "Phase 5 — Ansible / observability / promotion"
+        - "Phase 6 — Docs / runbooks / diagrams"
+        - "Post-1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks & operational impact
+      description: SLO impact, rollback plan, security considerations.
+
+  - type: checkboxes
+    id: adr
+    attributes:
+      label: ADR required?
+      options:
+        - label: This change crosses an architectural boundary and needs an ADR

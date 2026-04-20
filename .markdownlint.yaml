@@ -1,0 +1,22 @@
+---
+default: true
+
+# Line length: keep prose relaxed, code/tables/links exempt.
+MD013:
+  line_length: 140
+  code_blocks: false
+  tables: false
+  headings: false
+
+# Allow HTML for Mermaid blocks and callouts we render on GitHub.
+MD033: false
+
+# Allow bare URLs in runbook output copy-paste.
+MD034: false
+
+# Allow duplicate headings in ADRs (different levels under different sections).
+MD024:
+  siblings_only: true
+
+# First line doesn't need to be a top-level heading (ADRs start with front matter).
+MD041: false

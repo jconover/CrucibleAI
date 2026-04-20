@@ -1,0 +1,83 @@
+---
+version: 2
+
+# Weekly dependency updates across every ecosystem we use. Grouped updates
+# reduce PR churn while still surfacing security advisories quickly (dependabot
+# always opens a separate PR for security-labelled advisories regardless of
+# the grouping config below).
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "pip"
+    directory: "/apps/control-plane"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(control-plane)"
+      include: "scope"
+    groups:
+      python:
+        patterns: ["*"]
+
+  - package-ecosystem: "cargo"
+    directory: "/apps/inference-gateway"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(gateway)"
+      include: "scope"
+    groups:
+      cargo:
+        patterns: ["*"]
+
+  - package-ecosystem: "npm"
+    directory: "/apps/frontend"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(frontend)"
+      include: "scope"
+    groups:
+      npm-prod:
+        dependency-type: "production"
+      npm-dev:
+        dependency-type: "development"
+
+  - package-ecosystem: "terraform"
+    directory: "/infra/terraform"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(terraform)"
+      include: "scope"
+
+  - package-ecosystem: "docker"
+    directory: "/apps/control-plane"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(control-plane)"
+
+  - package-ecosystem: "docker"
+    directory: "/apps/inference-gateway"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(gateway)"
+
+  - package-ecosystem: "docker"
+    directory: "/apps/frontend"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(frontend)"

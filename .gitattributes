@@ -1,0 +1,30 @@
+# Force LF on all text files. Windows contributors get LF checkouts too.
+* text=auto eol=lf
+
+# Known-binary extensions (belt-and-braces over auto-detection).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.mp4 binary
+*.webm binary
+*.zip binary
+*.gz binary
+*.tar binary
+*.tgz binary
+*.xz binary
+*.wasm binary
+
+# Lockfiles: keep the exact bytes upstream writes.
+Cargo.lock -diff linguist-generated=true
+pnpm-lock.yaml -diff linguist-generated=true
+package-lock.json -diff linguist-generated=true
+uv.lock -diff linguist-generated=true
+.terraform.lock.hcl -diff linguist-generated=true
+
+# Don't count generated / vendored trees toward language statistics.
+docs/api/generated/** linguist-generated=true
+observability/grafana/dashboards/** linguist-generated=true
+vendor/** linguist-vendored=true
