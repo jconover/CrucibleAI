@@ -1,0 +1,31 @@
+# CODEOWNERS — reviewers auto-requested on PRs that touch matching paths.
+# https://docs.github.com/en/repositories/managing-your-repositories-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Structure mirrors the repo. Pattern order matters: later patterns win.
+# Replace @jconover with team handles (e.g. @crucibleai/platform-core) once
+# a team is formed. Keeping individual ownership keeps reviews unambiguous
+# while the project is solo-maintained.
+
+*                               @jconover
+
+/.github/                       @jconover
+/docs/                          @jconover
+/docs/architecture/adr/         @jconover
+
+/apps/control-plane/            @jconover
+/apps/inference-gateway/        @jconover
+/apps/frontend/                 @jconover
+
+/services/model-runtimes/       @jconover
+
+/deploy/                        @jconover
+/deploy/openshift/              @jconover
+
+/infra/terraform/               @jconover
+/infra/ansible/                 @jconover
+
+/observability/                 @jconover
+
+/gitops/                        @jconover
+/gitops/bootstrap/              @jconover
+/gitops/clusters/               @jconover

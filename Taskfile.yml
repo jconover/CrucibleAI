@@ -1,0 +1,76 @@
+version: "3"
+
+# Top-level aggregator. Per-component Taskfiles are included below and own
+# their own `lint`, `test`, and `build` targets. Run `task --list` to discover
+# everything.
+
+includes:
+  control-plane:
+    taskfile: apps/control-plane/Taskfile.yml
+    dir: apps/control-plane
+    optional: true
+  gateway:
+    taskfile: apps/inference-gateway/Taskfile.yml
+    dir: apps/inference-gateway
+    optional: true
+  frontend:
+    taskfile: apps/frontend/Taskfile.yml
+    dir: apps/frontend
+    optional: true
+
+vars:
+  REPO_ROOT:
+    sh: git rev-parse --show-toplevel
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  precommit:
+    desc: Run pre-commit against all files
+    cmds:
+      - pre-commit run --all-files
+
+  lint:
+    desc: Lint every component
+    deps:
+      - control-plane:lint
+      - gateway:lint
+      - frontend:lint
+    cmds:
+      - echo "lint complete"
+
+  test:
+    desc: Run every test suite
+    deps:
+      - control-plane:test
+      - gateway:test
+      - frontend:test
+    cmds:
+      - echo "tests complete"
+
+  build:
+    desc: Build every component
+    deps:
+      - control-plane:build
+      - gateway:build
+      - frontend:build
+    cmds:
+      - echo "build complete"
+
+  up:
+    desc: Start local dependencies (Mongo, Redis, Prometheus) via docker-compose
+    cmds:
+      - echo "docker compose stack not yet wired — lands in Phase 1"
+
+  down:
+    desc: Tear down local dependencies
+    cmds:
+      - echo "docker compose stack not yet wired — lands in Phase 1"
+
+  docs:
+    desc: Render repository docs locally
+    cmds:
+      - echo "docs site generation lands in Phase 6"

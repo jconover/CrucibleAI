@@ -1,0 +1,47 @@
+---
+name: ADR proposal
+description: Propose an architectural decision record.
+title: "adr: <short decision>"
+labels: ["type:adr", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ADRs capture decisions that are expensive to reverse. Use this issue
+        to align on the *question* before opening a PR with the record itself.
+        Once accepted, copy [docs/architecture/adr/template.md](../docs/architecture/adr/template.md)
+        to `NNNN-short-kebab.md` and open a PR.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What are the forces at play? What makes this decision hard?
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: Options under consideration
+      description: At least two. Cite real projects / prior art where possible.
+    validations:
+      required: true
+
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommendation (optional)
+      description: If you already have a preferred option, state it and why.
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks, constraints, reversibility
+      description: What does accepting this lock us out of? What ADRs might it supersede?
+
+  - type: input
+    id: stakeholders
+    attributes:
+      label: Stakeholders to tag
+      placeholder: "@jconover, ..."
